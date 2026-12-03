@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#641f3a">
+  <meta name="description" content="RANORA Events & Experiences — thoughtful event planning and elegant celebrations in Coimbatore.">
+  <title>RANORA | Events & Experiences</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --wine:#641f3a;
+      --wine-deep:#451326;
+      --gold:#c2a16b;
+      --ivory:#f5efe5;
+      --ivory-light:#fbf8f2;
+      --sage:#9ba58c;
+      --sage-pale:#e8e9df;
+      --ink:#493b3d;
+      --muted:#857779;
+      --line:rgba(100,31,58,.15);
+      --serif:'Playfair Display', Georgia, serif;
+      --sans:'DM Sans', Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ivory-light);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7}
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1160px, calc(100% - 44px));margin:auto}
+    .eyebrow{color:var(--gold);font-size:10px;letter-spacing:.28em;text-transform:uppercase;font-weight:600}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--wine-deep);line-height:1.2}
+    h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.035em;margin:18px 0}
+    h2{font-size:clamp(30px,4vw,43px);margin:10px 0 14px}
+    h3{font-size:23px;margin-bottom:8px}
+    .section{padding:92px 0}
+    .section-head{max-width:650px;margin:0 auto 42px;text-align:center}
+    .section-head p{color:var(--muted);max-width:540px;margin:0 auto}
+    .gold-line{width:52px;height:1px;background:var(--gold);margin:22px auto}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border:1px solid var(--wine);background:var(--wine);color:var(--ivory-light);font-size:11px;letter-spacing:.13em;text-transform:uppercase;transition:.25s}
+    .btn:hover{background:var(--wine-deep);transform:translateY(-2px)}
+    .btn-outline{background:transparent;color:var(--wine)}
+    .btn-outline:hover{color:var(--ivory-light)}
+    /* Header */
+    header{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:190px}
+    .brand img{width:54px;height:54px;object-fit:contain}
+    .brand-fallback{font-family:var(--serif);font-size:30px;color:var(--wine);line-height:1}
+    .brand-name{font-family:var(--serif);font-size:20px;letter-spacing:.15em;color:var(--wine);line-height:1.15}
+    .brand-sub{font-size:8px;letter-spacing:.24em;color:var(--muted);margin-top:5px}
+    .nav-links{display:flex;align-items:center;gap:27px}
+    .nav-links a{font-size:11px;letter-spacing:.08em;color:var(--ink);transition:.2s}
+    .nav-links a:hover{color:var(--wine)}
+    .nav-cta{padding:10px 16px;border:1px solid var(--gold);color:var(--wine)!important}
+    .menu-btn{display:none;border:0;background:none;color:var(--wine);font-size:25px}
+    /* Hero */
+    .hero{padding:38px 0 72px;background:var(--ivory);overflow:hidden}
+    .hero-panel{min-height:550px;display:grid;grid-template-columns:.9fr 1.1fr;background:#e9dfd2}
+    .hero-copy{padding:clamp(35px,6vw,78px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+    .hero-copy p{max-width:390px;color:#76686a;margin-bottom:27px}
+    .hero-note{margin-top:25px;font-family:var(--serif);font-style:italic;color:var(--wine);font-size:16px}
+    .hero-photo{position:relative;min-height:450px}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .hero-photo:after{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.65);pointer-events:none}
+    .hero-caption{position:absolute;bottom:28px;right:28px;background:rgba(69,19,38,.88);color:#f9f3e9;padding:14px 19px;font-family:var(--serif);font-size:17px;z-index:2}
+    /* Events */
+    .events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .event-card{background:#fffdfa;border:1px solid var(--line);transition:.3s;overflow:hidden}
+    .event-card:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(69,19,38,.08)}
+    .event-card img{width:100%;height:215px;object-fit:cover}
+    .event-body{padding:23px 23px 25px}
+    .event-body p{font-size:13px;color:var(--muted);margin:0}
+    .event-number{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:.12em}
+    /* About strip */
+    .about-band{background:var(--sage-pale);padding:68px 0}
+    .about-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .about-inner p{color:#716a67;margin-bottom:0}
+    .about-mark{border-left:1px solid var(--gold);padding:10px 0 10px 35px;font-family:var(--serif);font-size:25px;color:var(--wine);line-height:1.5}
+    /* Services */
+    .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+    .service{background:var(--ivory-light);padding:25px 21px;min-height:130px}
+    .service .num{font-family:var(--serif);color:var(--gold);font-size:14px}
+    .service h3{font-size:18px;margin:8px 0}
+    .service p{font-size:12px;color:var(--muted);margin:0}
+    /* Gallery */
+    .gallery{background:var(--wine-deep);color:var(--ivory)}
+    .gallery h2{color:var(--ivory)}
+    .gallery .section-head p{color:#d5c8c6}
+    .gallery-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:220px 220px;gap:14px}
+    .gallery-grid figure{margin:0;overflow:hidden;position:relative}
+    .gallery-grid figure:first-child{grid-row:span 2}
+    .gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+    .gallery-grid figure:hover img{transform:scale(1.04)}
+    .gallery-grid figure:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.2);pointer-events:none}
+    .gallery-note{text-align:center;color:#d5c8c6;font-size:11px;margin:22px 0 0}
+    /* Process */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+    .step{border-top:1px solid var(--gold);padding-top:20px}
+    .step span{font-family:var(--serif);font-size:30px;color:var(--gold)}
+    .step h3{margin:8px 0;font-size:21px}
+    .step p{font-size:13px;color:var(--muted);margin:0}
+    /* Enquiry */
+    .enquiry{background:var(--ivory);padding:90px 0}
+    .enquiry-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:start}
+    .enquiry-copy p{color:var(--muted)}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fffdfa;padding:30px;border:1px solid var(--line)}
+    label{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--wine);margin-bottom:7px}
+    input,select,textarea{width:100%;border:1px solid #ded4ca;background:#fbf8f2;padding:12px 13px;font:13px var(--sans);color:var(--ink);outline:none;border-radius:0}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+    textarea{min-height:92px;resize:vertical}
+    .field.full{grid-column:1/-1}
+    form button{grid-column:1/-1;cursor:pointer}
+    .form-note{grid-column:1/-1;font-size:11px;color:var(--muted);margin:0}
+    /* Contact / Footer */
+    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+    .contact-item{padding:20px;border:1px solid var(--line);background:#fffdfa}
+    .contact-item span{display:block;color:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+    .contact-item p{margin:0;font-family:var(--serif);font-size:17px;color:var(--wine)}
+    footer{background:var(--wine-deep);color:#e9ddd7;padding:36px 0}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .footer-brand{font-family:var(--serif);letter-spacing:.2em;font-size:19px}
+    .footer-small{font-size:10px;color:#c8b8b6}
+    .top-link{color:var(--gold);font-size:11px;letter-spacing:.1em}
+    @media(max-width:900px){
+      .nav-links{gap:15px}.nav-links a{font-size:10px}
+      .hero-panel{grid-template-columns:1fr}.hero-photo{min-height:340px;grid-row:1}
+      .hero-copy{padding:42px}
+      .events-grid{grid-template-columns:repeat(2,1fr)}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .enquiry-layout{grid-template-columns:1fr;gap:25px}
+    }
+    @media(max-width:640px){
+      .wrap{width:min(100% - 30px,1160px)}
+      .section{padding:68px 0}
+      .nav{height:70px}.brand img{width:44px;height:44px}.brand-name{font-size:17px}
+      .menu-btn{display:block}
+      .nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--ivory-light);padding:18px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+      .nav-links.open{display:flex}
+      .hero{padding:18px 0 48px}.hero-photo{min-height:260px}.hero-copy{padding:32px 25px}
+      .events-grid{grid-template-columns:1fr;gap:16px}.event-card img{height:220px}
+      .about-inner{grid-template-columns:1fr;gap:25px}.about-mark{font-size:21px}
+      .services-grid{grid-template-columns:1fr 1fr}
+      .service{padding:18px 14px;min-height:125px}.service h3{font-size:16px}
+      .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:190px 150px}
+      .gallery-grid figure:first-child{grid-column:1/-1;grid-row:auto}
+      .steps{grid-template-columns:1fr;gap:24px}
+      form{grid-template-columns:1fr;padding:20px}
+      .field.full{grid-column:auto}
+      .contact-grid{grid-template-columns:1fr;gap:12px}
+      .footer-inner{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="RANORA home">
+      <!-- Place your approved original logo image in the same folder and name it ranora-mark.png -->
+      <img src="ranora-mark.png" alt="RANORA original logo"/>
+      <span class="brand-fallback" style="display:none">R</span>
+      <span><span class="brand-name">RANORA</span><span class="brand-sub">EVENTS &amp; EXPERIENCES</span></span>
+    </a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <nav class="nav-links">
+      <a href="#home">HOME</a><a href="#events">EVENTS</a><a href="#services">SERVICES</a>
+      <a href="#gallery">GALLERY</a><a href="#about">ABOUT</a><a class="nav-cta" href="#contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-panel">
+      <div class="hero-copy">
+        <span class="eyebrow">Thoughtfully planned. Beautifully remembered.</span>
+        <h1>Every occasion,<br><em>beautifully</em> yours.</h1>
+        <div class="gold-line" style="margin:4px 0 20px"></div>
+        <p>From intimate celebrations to grand occasions, RANORA brings every detail together with care, creativity and thoughtful planning.</p>
+        <a class="btn" href="#enquiry">Plan your event <span>↗</span></a>
+        <div class="hero-note">Dream It. Plan It. Celebrate It.</div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1500&q=85" alt="Elegant event venue and table styling">
+        <div class="hero-caption">A setting made for your moment.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="events">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The occasions</span>
+        <h2>Made memorable, in every way.</h2>
+        <div class="gold-line"></div>
+        <p>Choose a celebration. We’ll help shape the setting, the details and the experience around it.</p>
+      </div>
+      <div class="events-grid">
+        <article class="event-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85" alt="Elegant wedding reception table and venue decor">
+          <div class="event-body"><span class="event-number">01 / WEDDINGS</span><h3>Wedding Celebrations</h3><p>Engagement, Haldi, Mehndi, Sangeet, wedding ceremony, reception and every special function.</p></div>
+        </article>
+        <article class="event-card">
+          <img loading="lazy" src="birthday-celeb.png" alt="Tasteful birthday party table decoration">
+          <div class="event-body"><span class="event-number">02 / BIRTHDAYS</span><h3>Birthday Celebrations</h3><p>First birthdays, kids’ themes, milestone birthdays and intimate surprise celebrations.</p></div>
+        </article>
+        <article class="event-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85" alt="Elegant corporate event venue setup">
+          <div class="event-body"><span class="event-number">03 / CORPORATE</span><h3>Corporate Events</h3><p>Conferences, annual days, product launches, award nights and business gatherings.</p></div>
+        </article>
+        <article class="event-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=85" alt="Warmly lit private celebration venue">
+          <div class="event-body"><span class="event-number">04 / PARTIES</span><h3>Parties &amp; Celebrations</h3><p>Anniversaries, baby showers, bridal showers, private parties and joyful get-togethers.</p></div>
+        </article>
+        <article class="event-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85" alt="Decorated event stage and lighting">
+          <div class="event-body"><span class="event-number">05 / SPECIAL EVENTS</span><h3>College &amp; Special Events</h3><p>Freshers’ day, farewell, cultural programmes, inaugurations and special occasions.</p></div>
+        </article>
+        <article class="event-card">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=85" alt="Refined event venue arrangement">
+          <div class="event-body"><span class="event-number">06 / YOUR IDEA</span><h3>Something Unique?</h3><p>Have another event in mind? Tell us what you’re imagining. We plan beyond categories.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-band" id="about">
+    <div class="wrap about-inner">
+      <div><span class="eyebrow">A little about RANORA</span><h2>Thoughtful details.<br>Effortless celebrations.</h2><p>RANORA is an event planning and management brand based in Coimbatore. We bring together the right ideas, services and finishing touches to create celebrations that feel personal and well considered.</p></div>
+      <div class="about-mark">“The best celebrations are not just seen. They are felt in every thoughtful detail.”</div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">What we bring together</span><h2>All the details, beautifully handled.</h2><div class="gold-line"></div><p>Choose a complete event arrangement or select the individual services you need.</p></div>
+      <div class="services-grid">
+        <div class="service"><span class="num">01</span><h3>Decoration &amp; Stage Design</h3><p>Elegant backdrops, stages and event styling.</p></div>
+        <div class="service"><span class="num">02</span><h3>Venue Booking</h3><p>Venue options to suit your occasion and budget.</p></div>
+        <div class="service"><span class="num">03</span><h3>Catering &amp; Food</h3><p>Food arrangements for your guests.</p></div>
+        <div class="service"><span class="num">04</span><h3>Photography &amp; Video</h3><p>Professional event photo and video services.</p></div>
+        <div class="service"><span class="num">05</span><h3>Makeup &amp; Styling</h3><p>Bridal, party and occasion styling services.</p></div>
+        <div class="service"><span class="num">06</span><h3>Music &amp; Entertainment</h3><p>DJ, dance, hosting and entertainment.</p></div>
+        <div class="service"><span class="num">07</span><h3>Lighting &amp; Sound</h3><p>Atmosphere, audio and stage lighting.</p></div>
+        <div class="service"><span class="num">08</span><h3>Invitations &amp; Gifts</h3><p>Digital invites, printed cards and return gifts.</p></div>
+        <div class="service"><span class="num">09</span><h3>Guest Management</h3><p>Guest coordination and event assistance.</p></div>
+        <div class="service"><span class="num">10</span><h3>Wedding Details</h3><p>Mehndi artists, flower jewellery and more.</p></div>
+        <div class="service"><span class="num">11</span><h3>Event Coordination</h3><p>Planning, scheduling and on-day coordination.</p></div>
+        <div class="service"><span class="num">12</span><h3>Custom Requests</h3><p>Additional arrangements based on your needs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gallery" id="gallery">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">A glimpse of the setting</span><h2>Spaces that set the mood.</h2><div class="gold-line"></div><p>Décor inspiration focused on stages, venues, lighting and thoughtful details.</p></div>
+      <div class="gallery-grid">
+        <figure><img loading="lazy" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85" alt="Elegant empty event venue decor"></figure>
+        <figure><img loading="lazy" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=85" alt="Wedding table styling and decor"></figure>
+        <figure><img loading="lazy" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=85" alt="Formal event venue setup"></figure>
+        <figure><img loading="lazy" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=85" alt="Warm event lighting and decorations"></figure>
+        <figure><img loading="lazy" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=85" alt="Event stage lighting and setup"></figure>
+      </div>
+      <p class="gallery-note">Photo references are loaded from Unsplash. Review each image before publishing and replace any image that does not match the no-people décor-only style.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">The RANORA experience</span><h2>Simple from the first step.</h2><div class="gold-line"></div></div>
+      <div class="steps">
+        <div class="step"><span>01</span><h3>Share your occasion</h3><p>Tell us the event type, date, preferred location and the feel you have in mind.</p></div>
+        <div class="step"><span>02</span><h3>Shape the details</h3><p>We discuss the arrangements and services that suit your needs and budget.</p></div>
+        <div class="step"><span>03</span><h3>Celebrate your day</h3><p>Our event coordination brings the agreed details together for your occasion.</p></div>
+      </div>
+    </div>
+  </section>
+
+<section class="enquiry" id="enquiry">
+    <div class="wrap enquiry-layout">
+      <div class="enquiry-copy"><span class="eyebrow">Begin with a hello</span><h2>Let’s plan something lovely.</h2><div class="gold-line" style="margin:18px 0"></div><p>Share a few details about your event. Our team can follow up to understand your plans and requirements.</p><p class="hero-note">Every event begins with an idea.</p></div>
+      <form id="eventForm">
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" required placeholder="Enter your name"></div>
+        <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required placeholder="Your contact number"></div>
+        <div class="field"><label for="event">Event type</label><select id="event" name="event" required><option value="">Select an event</option><option>Wedding</option><option>Birthday</option><option>Corporate Event</option><option>Party / Celebration</option><option>College / Special Event</option><option>Other</option></select></div>
+        <div class="field"><label for="date">Event date</label><input id="date" name="date" type="date"></div>
+        <div class="field"><label for="budget">Estimated budget</label><select id="budget" name="budget"><option value="">Choose a range</option><option>Below ₹25,000</option><option>₹25,000 – ₹50,000</option><option>₹50,000 – ₹1,00,000</option><option>₹1,00,000 – ₹3,00,000</option><option>Above ₹3,00,000</option><option>Not decided yet</option></select></div>
+        <div class="field"><label for="location">Event location</label><input id="location" name="location" placeholder="Area / venue in Coimbatore"></div>
+        <div class="field full"><label for="message">Tell us a little more</label><textarea id="message" name="message" placeholder="Share your ideas or the services you need"></textarea></div>
+        <button class="btn" type="submit">Send enquiry <span>↗</span></button>
+        <p class="form-note">Demo form: connect a real email or form service before publishing so enquiries reach you.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Get in touch</span><h2>We’re based in Coimbatore.</h2><div class="gold-line"></div><p>Tell us what you are planning. We would love to hear about it.</p></div>
+      <div class="contact-grid">
+        <div class="contact-item"><span>Location</span><p>Coimbatore, Tamil Nadu, India</p></div>
+        <div class="contact-item"><span>Phone</span><p>+91 98765 43210</p></div>
+        <div class="contact-item"><span>Email</span><p>hello@ranoraevents.example</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div><div class="footer-brand">RANORA</div><div class="footer-small">EVENTS &amp; EXPERIENCES</div></div>
+    <div class="footer-small">Dream It. Plan It. Celebrate It.</div>
+    <a class="top-link" href="#home">BACK TO TOP ↑</a>
+  </div>
+</footer>
+
+<script>
+  // Mobile navigation
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open'));
+  });
+
+  // Demo enquiry form. Connect a real form backend or verified business email before publishing.
+  document.getElementById('eventForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!this.reportValidity()) return;
+    alert('Thank you for contacting RANORA! This is a demo form. Add your real email/form connection before publishing to receive enquiries.');
+    this.reset();
+  });
+</script>
+</body>
+</html>
